@@ -13,7 +13,7 @@ What this fork's keymap does. One layout serves a Mac on Bluetooth profile 1 and
 - Mod+1 and Mod+2 also turn off Keypad and Mods off.
 - The key right of T (20) turns Win on or off without changing the Bluetooth profile, for example over USB.
 - Layers aren't saved, so the keyboard always starts on Base. The profile is saved about 30 s after a switch, so if the keyboard starts on profile 2, press Mod+2 again. Selecting the profile that's already active doesn't disconnect it.
-- Win sits on top of Base and only replaces the keys that differ on Windows. On the PC, kanata provides the home-row mods, Shift selection, Vim layer and Hyper/Meh holds, so Win has a plain key in each of those places.
+- Win sits on top of Base and only replaces the keys that differ on Windows. On the PC, kanata provides the home-row mods, Shift selection, Vim layer and Meh holds, so Win has a plain key in each of those places. Windows gets no Hyper, because Ctrl+Shift+Alt+Win is its Office key.
 
 ## Thumb keys
 
@@ -23,8 +23,8 @@ What this fork's keymap does. One layout serves a Mac on Bluetooth profile 1 and
 | Right thumb, upper pair (37, 38) | Opt, Cmd | Alt, Ctrl |
 | Home (52), PgUp (53) | tap: key, hold: Ctrl | tap: key, hold: Win |
 | Backspace (65), Space (70) | tap: key, hold: [Vim layer](#vim-layer-mac) | key |
-| Del (66), Enter (69) | tap: key, hold: Hyper (Ctrl+Opt+Cmd+Shift) | key |
-| End (67), PgDn (68) | tap: key, hold: Meh (Ctrl+Opt+Shift) | key |
+| Del (66), Enter (69) | tap: key, hold: Meh (Ctrl+Opt+Shift) | key |
+| End (67), PgDn (68) | tap: key, hold: Hyper (Ctrl+Opt+Cmd+Shift) | key |
 
 On Base:
 
@@ -32,6 +32,22 @@ On Base:
 - To repeat Backspace, Del, End, PgDn or Enter, tap the key, then press and hold it straight away.
 - While you type they stay plain keys: if you pressed another key less than 150 ms earlier, they type their key.
 - Hyper and Meh only reach the computer once you press another key, so they don't work with the mouse.
+- Meh is on Del and Enter, and Hyper on End and PgDn. You press Del and Enter while typing, so they can turn into a hold by accident, and Hyper with some keys starts macOS diagnostics (see [Hyper keys macOS uses](#hyper-keys-macos-uses)). macOS doesn't use Meh, and kanata puts Meh on Del and Enter on the PC too.
+
+## Hyper keys macOS uses
+
+macOS keeps these Hyper combinations for its own diagnostics:
+
+| Hyper + | What macOS does |
+| --- | --- |
+| . (period) | runs a full sysdiagnose: the screen flashes, the Mac collects diagnostics for a few minutes, then Finder shows an archive of about 300 MB in `/private/var/tmp` |
+| , (comma) | also triggers a sysdiagnose |
+| / (slash) | also triggers a sysdiagnose |
+| W | runs Wi-Fi diagnostics and saves an archive of a few hundred MB in `/private/var/tmp` |
+
+- `man sysdiagnose` documents Hyper+period. Apple doesn't document slash or W. `man tailspin` lists Hyper+comma as the key for saving a trace of recent activity, which only works while tailspin is turned on; it's off by default (`tailspin info`).
+- The archives stay in `/private/var/tmp` until you delete them.
+- macOS doesn't use Meh (Ctrl+Opt+Shift): Apple's list of Mac keyboard shortcuts has none. VoiceOver commands use Ctrl+Opt with Shift, but only while VoiceOver is on.
 
 ## Home-row mods (Mac)
 
