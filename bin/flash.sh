@@ -103,12 +103,14 @@ case "$file" in
 esac
 
 # Both halves' bootloaders mount as ADV360PRO (a second one as "ADV360PRO 1"), so the
-# drive is found by the Board-ID in its INFO_UF2.TXT.
+# drive is found by the Board-ID in its INFO_UF2.TXT. The factory bootloader (0.4.0,
+# 2022) says nRF52840-ADV360PRO-v1; the adv360pro board in newer bootloader sources says
+# kinesis-adv360pro.
 scan() {
     count=0
     drive=
     for info in /Volumes/*/INFO_UF2.TXT; do
-        grep -q 'Board-ID: kinesis-adv360pro' "$info" 2>/dev/null || continue
+        grep -qi '^Board-ID:.*adv360' "$info" 2>/dev/null || continue
         count=$((count + 1))
         drive=${info%/INFO_UF2.TXT}
     done
@@ -125,7 +127,14 @@ if [ "$count" -eq 0 ]; then
     wait_s=${ADV360_FLASH_WAIT:-120}
     deadline=$(($(date +%s) + wait_s))
     while scan; [ "$count" -eq 0 ]; do
-        [ "$(date +%s)" -lt "$deadline" ] || die "no Adv360 drive showed up in $wait_s s"
+        if [ "$(date +%s)" -ge "$deadline" ]; then
+            for info in /Volumes/*/INFO_UF2.TXT; do
+                [ -e "$info" ] || continue
+                id=$(grep -m 1 '^Board-ID:' "$info" 2>/dev/null | tr -d '\r')
+                echo "${info%/INFO_UF2.TXT} is a UF2 drive, but not an Adv360 half (${id:-no readable Board-ID})." >&2
+            done
+            die "no Adv360 drive showed up in $wait_s s"
+        fi
         sleep 0.5
     done
 fi
