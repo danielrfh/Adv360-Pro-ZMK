@@ -13,7 +13,7 @@ What this fork's keymap does. One layout serves a Mac on Bluetooth profile 1 and
 - Mod+1 and Mod+2 also turn off Keypad and Mods off.
 - The key right of T (20) turns Win on or off without changing the Bluetooth profile, for example over USB.
 - Layers aren't saved, so the keyboard always starts on Base. The profile is saved about 30 s after a switch, so if the keyboard starts on profile 2, press Mod+2 again. Selecting the profile that's already active doesn't disconnect it.
-- Win sits on top of Base and only replaces the keys that differ on Windows. On the PC, kanata provides the home-row mods, Shift selection, Shift+Backspace as Delete, Vim layer and Meh holds, so Win has a plain key in each of those places. Windows gets no Hyper, because Ctrl+Shift+Alt+Win is its Office key.
+- Win sits on top of Base and only replaces the keys that differ on Windows. On the PC, kanata provides the home-row mods, Shift selection, [Caps Lock from both Shifts](#caps-lock-mac), Shift+Backspace as Delete, Vim layer and Meh holds, so Win has a plain key in each of those places. Windows gets no Hyper, because Ctrl+Shift+Alt+Win is its Office key.
 
 ## Thumb keys
 
@@ -72,6 +72,17 @@ Both Shift keys are still Shift when held. Tap one several times to select text 
 | 4 | to start of document | to end of document |
 
 A single tap does nothing. Tap quickly: the taps need to be about 200 ms apart or less.
+
+## Caps Lock (Mac)
+
+Hold one Shift and press the other within 200 ms to turn Caps Lock on or off, as kanata does on the PC. Either Shift can go first, and the Caps Lock LED on the left half shows the result.
+
+- Nothing may happen in between: pressing or letting go of another key cancels it. Rolling from one Shift into the other while typing capitals stays Shift.
+- Only the two Shift keys count, not F and J held as Shift.
+- The keyboard holds the first Shift back while it waits for the other, so it waits only as long as a Shift takes to count as held. After 200 ms, the other Shift is just Shift.
+- Once Caps Lock changes, neither key is Shift until you let go of it.
+- The keyboard holds Caps Lock down for 150 ms, because macOS ignores a shorter press when it turns Caps Lock on.
+- It works on Base and Mods off, not on Keypad, Fn or the Vim layer. The Caps Lock key (62) works as before.
 
 ## Shift+Backspace (Mac)
 
