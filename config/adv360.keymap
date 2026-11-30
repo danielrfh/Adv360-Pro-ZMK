@@ -353,6 +353,22 @@
         };
     };
 
+    // Both Shifts = Caps Lock on the Mac, as kanata does on the PC: hold one Shift and press
+    // the other within 200 ms, with no other key pressed or let go in between. The combo holds
+    // the first Shift back until then, so the timeout matches shift_sel_*'s 200 ms and a lone
+    // Shift still reaches the Mac at 200 ms. Base and ModsOff only: kanata does it on Win, and
+    // the PC uses Keypad too.
+    combos {
+        compatible = "zmk,combos";
+
+        both_shifts {
+            key-positions = <46 59>;
+            timeout-ms = <200>;
+            layers = <0 2>;
+            bindings = <&Caps_Lock>;
+        };
+    };
+
     conditional_layers {
         compatible = "zmk,conditional-layers";
 

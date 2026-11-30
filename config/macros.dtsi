@@ -261,3 +261,13 @@
     bindings = <&kp LG(X)>, <&kp U>, <&kp S>;
     display-name = "Windows Sleep";
   };
+
+  // Caps Lock for the both-Shifts combo. When Caps Lock is off, macOS ignores a press
+  // shorter than 75 ms, and a quick tap of the second Shift can be shorter.
+  Caps_Lock: Caps_Lock {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    tap-ms = <150>;
+    bindings = <&kp CAPS>;
+    display-name = "Caps Lock (held 150 ms)";
+  };
