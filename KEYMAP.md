@@ -13,7 +13,7 @@ What this fork's keymap does. One layout serves a Mac on Bluetooth profile 1 and
 - Mod+1 and Mod+2 also turn off Keypad and Mods off.
 - The key right of T (20) turns Win on or off without changing the Bluetooth profile, for example over USB.
 - Layers aren't saved, so the keyboard always starts on Base. The profile is saved about 30 s after a switch, so if the keyboard starts on profile 2, press Mod+2 again. Selecting the profile that's already active doesn't disconnect it.
-- Win sits on top of Base and only replaces the keys that differ on Windows. On the PC, kanata provides the home-row mods, Shift selection, Vim layer and Meh holds, so Win has a plain key in each of those places. Windows gets no Hyper, because Ctrl+Shift+Alt+Win is its Office key.
+- Win sits on top of Base and only replaces the keys that differ on Windows. On the PC, kanata provides the home-row mods, Shift selection, Shift+Backspace as Delete, Vim layer and Meh holds, so Win has a plain key in each of those places. Windows gets no Hyper, because Ctrl+Shift+Alt+Win is its Office key.
 
 ## Thumb keys
 
@@ -22,7 +22,8 @@ What this fork's keymap does. One layout serves a Mac on Bluetooth profile 1 and
 | Left thumb, upper pair (35, 36) | Cmd, Opt | Ctrl, Alt |
 | Right thumb, upper pair (37, 38) | Opt, Cmd | Alt, Ctrl |
 | Home (52), PgUp (53) | tap: key, hold: Ctrl | tap: key, hold: Win |
-| Backspace (65), Space (70) | tap: key, hold: [Vim layer](#vim-layer-mac) | key |
+| Backspace (65) | tap: key, hold: [Vim layer](#vim-layer-mac), with Shift: [Delete](#shiftbackspace-mac) | key |
+| Space (70) | tap: key, hold: [Vim layer](#vim-layer-mac) | key |
 | Del (66), Enter (69) | tap: key, hold: Meh (Ctrl+Opt+Shift) | key |
 | End (67), PgDn (68) | tap: key, hold: Hyper (Ctrl+Opt+Cmd+Shift) | key |
 
@@ -71,6 +72,16 @@ Both Shift keys are still Shift when held. Tap one several times to select text 
 | 4 | to start of document | to end of document |
 
 A single tap does nothing. Tap quickly: the taps need to be about 200 ms apart or less.
+
+## Shift+Backspace (Mac)
+
+With Shift held, Backspace types Delete, as kanata does on the PC. Either Shift key counts, and so do F and J held as Shift.
+
+- Shift is left out of the Delete, but Opt stays: Opt+Shift+Backspace deletes the next word. With the home-row mods, hold S and F and tap Backspace.
+- Hold Backspace to repeat Delete; there's no need to tap it first. With Shift held, Backspace doesn't start the Vim layer; Space still does.
+- With Ctrl or Cmd held too, Backspace stays Backspace, so Cmd+Shift+Backspace still empties the Trash in Finder. Meh+Backspace and Hyper+Backspace don't change either, since both include Ctrl.
+- After a Delete, the computer only sees Shift again with your next keypress, so for Shift+click straight after, let go of Shift and press it again.
+- On Keypad and the Vim layer, Shift doesn't change Backspace.
 
 ## Vim layer (Mac)
 
