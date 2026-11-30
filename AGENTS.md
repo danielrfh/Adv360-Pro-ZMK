@@ -51,6 +51,10 @@ Snapshot of `ReFil/zmk` `adv360-z3.5-2` @ `d93499b` (2026-08-27), from the fork'
 ## Build
 - `make left` builds only the left (central) half. That is enough to check and flash keymap or macro changes.
 - `make` builds both halves. Both need flashing after changes to the right-half Kconfig, the board files, or `west.yml`.
+- `bin/flash.sh left|right [file.uf2]` flashes a half from macOS; `KEYMAP.md` describes what it does. It's this fork's own file. The Makefile and the other `bin/` scripts are upstream's, so flashing isn't a Makefile target.
+  - Both halves' bootloaders mount as `ADV360PRO` with the same `INFO_UF2.TXT` (`Board-ID: kinesis-adv360pro`, from the `adv360pro` board in `ReFil/Adafruit_nRF52_Bootloader`). The script tells the halves apart by their USB serial number, the nRF52840's chip ID. After a typed confirmation it saves one per half in `~/.config/adv360-flash/halves`.
+  - Its stale-build check for the right half follows the rule above: only the right-half Kconfig, the board files and `west.yml` count. Keep the two in step.
+  - Test it with FAT disk images named `ADV360PRO` that carry that `INFO_UF2.TXT`, attached with `-nobrowse`. Detaching an image once the file lands stands in for the restart. Point `XDG_CONFIG_HOME` at a temporary directory so the real saved serials stay untouched. `ADV360_FLASH_SERIAL` stands in for the USB serial, since a disk image has none, and `ADV360_FLASH_WAIT` / `ADV360_FLASH_RESTART_WAIT` shorten the waits. Only a real flash tests the USB serial lookup.
 - Output goes to `firmware/<UTC timestamp>-<HEAD short sha>-{left,right}-clique.uf2`. It is built from the working tree, so uncommitted edits are included.
 - Run `make` from the repo root. The Makefile mounts `$(PWD)/config` and `$(PWD)/firmware`, so `make -C` breaks.
 - The build needs Podman or Docker; Podman is used when both are installed (on macOS, run `podman machine start` first).
