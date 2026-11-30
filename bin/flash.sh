@@ -4,11 +4,14 @@
 # KEYMAP.md. Usage: bin/flash.sh left|right [file.uf2]
 #
 # For testing with a disk image instead of the keyboard (see AGENTS.md):
-#   ADV360_FLASH_WAIT          seconds to wait for the drive (default 120)
-#   ADV360_FLASH_RESTART_WAIT  seconds to wait for the drive to go away (default 20)
-#   ADV360_FLASH_SERIAL        use this instead of the drive's USB serial number;
-#                              set but empty, it acts like a serial that can't be read
-#   XDG_CONFIG_HOME            the saved serials are in its adv360-flash/halves
+#   ADV360_FLASH_WAIT             seconds to wait for the drive (default 120)
+#   ADV360_FLASH_RESTART_WAIT     seconds to wait for the drive to go away (default 20)
+#   ADV360_FLASH_SERIAL           use this instead of the drive's USB serial number;
+#                                 set but empty, it acts like a serial that can't be read
+#   ADV360_FLASH_KEYBOARD_SERIAL  use this instead of the USB serial number of the left
+#                                 half running normally; set but empty, it acts like no
+#                                 left half on USB
+#   XDG_CONFIG_HOME               the saved serials are in its adv360-flash/halves
 
 set -u
 
@@ -38,6 +41,7 @@ if [ $# -eq 2 ]; then
 fi
 repo=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repo" || exit 1
+python3 -c '' 2>/dev/null || die "needs python3 to read USB serial numbers; xcode-select --install installs it"
 
 # Without a file, the newest build of this half
 if [ -z "$file" ]; then
@@ -102,6 +106,73 @@ case "$file" in
         ;;
 esac
 
+halves=${XDG_CONFIG_HOME:-$HOME/.config}/adv360-flash/halves
+case "$halves" in
+    "$HOME"/*) halves_shown="~${halves#"$HOME"}" ;;
+    *) halves_shown=$halves ;;
+esac
+
+saved() {
+    [ -f "$halves" ] && sed -n "s/^$1=//p" "$halves" | head -n 1
+}
+
+save() {
+    mkdir -p "$(dirname "$halves")" || die "can't create $(dirname "$halves_shown")"
+    {
+        [ -f "$halves" ] && grep -v "^$1=" "$halves"
+        echo "$1=$2"
+    } > "$halves.new" || die "can't save the serial in $halves_shown"
+    mv "$halves.new" "$halves" || die "can't save the serial in $halves_shown"
+}
+
+# The halves are told apart by their USB serial number, the nRF52840's chip ID. The
+# bootloader reports it, and so does the left half running normally, when it shows up on
+# USB as Adv360 Pro with the vendor and product IDs in the board's defconfig files. The
+# right half's build has USB too, named Adv360 Pro rt (ZMK_KEYBOARD_NAME in
+# Kconfig.defconfig), so the name tells them apart. Prints the left half's serial if
+# exactly one is connected.
+keyboard_serial() {
+    python3 - 2>/dev/null <<'EOF'
+import plistlib, subprocess
+
+found = set()
+
+def walk(node):
+    if (node.get("IOObjectClass") == "IOUSBHostDevice" and node.get("idVendor") == 0x29EA
+            and node.get("idProduct") == 0x0362 and node.get("USB Product Name") == "Adv360 Pro"):
+        found.add(node.get("USB Serial Number") or node.get("kUSBSerialNumberString") or "")
+    for child in node.get("IORegistryEntryChildren", []):
+        walk(child)
+
+roots = plistlib.loads(subprocess.run(["ioreg", "-a", "-l", "-r", "-c", "IOUSBHostDevice"],
+                                      capture_output=True, check=True).stdout)
+for root in roots if isinstance(roots, list) else [roots]:
+    walk(root)
+if len(found) == 1:
+    print(found.pop())
+EOF
+}
+
+left=$(saved left)
+right=$(saved right)
+
+learn_left() {
+    [ -z "$left" ] || return 0
+    if [ -n "${ADV360_FLASH_KEYBOARD_SERIAL+set}" ]; then
+        left=$ADV360_FLASH_KEYBOARD_SERIAL
+    else
+        left=$(keyboard_serial)
+    fi
+    [ -n "$left" ] || return 0
+    save left "$left"
+    echo "Saved the left half's USB serial number, $left, in $halves_shown."
+}
+
+# The right half's drive is the one that isn't the left half's
+learn_left
+[ "$half" = left ] || [ -n "$left" ] ||
+    die "the script doesn't know the left half's USB serial number yet, so it couldn't tell the right half's drive from the left half's. Connect the left half by USB and run this again. It saves the serial, so after that the left half can be on Bluetooth."
+
 # Both halves' bootloaders mount as ADV360PRO (a second one as "ADV360PRO 1"), so the
 # drive is found by the Board-ID in its INFO_UF2.TXT. The factory bootloader (0.4.0,
 # 2022) says nRF52840-ADV360PRO-v1; the adv360pro board in newer bootloader sources says
@@ -127,6 +198,7 @@ if [ "$count" -eq 0 ]; then
     wait_s=${ADV360_FLASH_WAIT:-120}
     deadline=$(($(date +%s) + wait_s))
     while scan; [ "$count" -eq 0 ]; do
+        learn_left
         if [ "$(date +%s)" -ge "$deadline" ]; then
             for info in /Volumes/*/INFO_UF2.TXT; do
                 [ -e "$info" ] || continue
@@ -144,7 +216,6 @@ echo "Found the drive: $drive"
 # The USB serial number of the device behind mount point $1: the nRF52840's chip ID,
 # so each half has its own. Prints nothing if it can't be read.
 usb_serial() {
-    command -v python3 >/dev/null || return 0
     python3 - "$1" 2>/dev/null <<'EOF'
 import plistlib, subprocess, sys
 
@@ -173,48 +244,29 @@ if disk and found:
 EOF
 }
 
-halves=${XDG_CONFIG_HOME:-$HOME/.config}/adv360-flash/halves
-case "$halves" in
-    "$HOME"/*) halves_shown="~${halves#"$HOME"}" ;;
-    *) halves_shown=$halves ;;
-esac
-
-saved() {
-    [ -f "$halves" ] && sed -n "s/^$1=//p" "$halves" | head -n 1
-}
-
-confirm() {
-    printf 'Type %s if the half in bootloader mode is the %s half: ' "$half" "$half"
-    read -r answer || answer=
-    [ "$answer" = "$half" ] || die "nothing flashed"
-}
-
 if [ -n "${ADV360_FLASH_SERIAL+set}" ]; then
     serial=$ADV360_FLASH_SERIAL
 else
     serial=$(usb_serial "$drive")
 fi
-mine=$(saved "$half")
-theirs=$(saved "$other")
+if [ "$half" = left ]; then
+    mine=$left theirs=$right
+else
+    mine=$right theirs=$left
+fi
 if [ -z "$serial" ]; then
-    echo "Can't read the drive's USB serial number, so the script can't tell which half it is."
-    confirm
+    die "can't read the drive's USB serial number, so the script can't tell which half it is, and flashed nothing"
 elif [ "$serial" = "$mine" ]; then
     echo "It's the $half half (USB serial $serial)."
 elif [ "$serial" = "$theirs" ]; then
     die "that's the $other half (USB serial $serial). Run bin/flash.sh $other, or put the $half half in bootloader mode instead."
 elif [ -n "$mine" ]; then
     die "that drive (USB serial $serial) isn't the $half half saved in $halves_shown ($mine). If it's the $other half, run bin/flash.sh $other. If you replaced the $half half's controller, delete its line in that file and run this again."
+elif [ "$half" = left ]; then
+    die "the script doesn't know the left half's USB serial number yet, so it can't tell whether this drive (USB serial $serial) is the left half. It reads the serial from the left half running normally on USB: press the half's reset button, and once the keyboard works again, run this again."
 else
-    echo "The drive's USB serial number is $serial, which isn't saved yet."
-    confirm
-    mkdir -p "$(dirname "$halves")" || die "can't create $(dirname "$halves_shown")"
-    {
-        [ -f "$halves" ] && grep -v "^$half=" "$halves"
-        echo "$half=$serial"
-    } > "$halves.new" || die "can't save the serial in $halves_shown"
-    mv "$halves.new" "$halves" || die "can't save the serial in $halves_shown"
-    echo "Saved it as the $half half in $halves_shown."
+    save right "$serial"
+    echo "It's the right half: the drive's USB serial number, $serial, isn't the left half's. Saved it in $halves_shown."
 fi
 
 # The bootloader writes each block to flash as it arrives and restarts the half once it
@@ -222,6 +274,7 @@ fi
 # drive going away does: then the half has the whole file. -X leaves out extended
 # attributes, such as a downloaded file's quarantine flag, which would go to the drive
 # as a second, hidden file.
+[ -e "$drive/INFO_UF2.TXT" ] || die "the drive went away before the copy, so nothing was flashed"
 echo "Copying..."
 cp_error=$(cp -X "$file" "$drive/" 2>&1)
 cp_status=$?
