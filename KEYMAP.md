@@ -185,6 +185,21 @@ Edits saved from Clique or ZMK Studio are stored on the keyboard and applied ove
 
 ## Changing the keymap
 
-- Keymap changes only need the left half: run `make left` and flash the left half.
+- Keymap changes only need the left half: run `make left` and flash the left half. On a Mac, see [Flashing from a Mac](#flashing-from-a-mac).
 - Put Windows-only differences on the Win layer, and Windows versions of Fn's system keys on Fn Win. Keep Win and Mods off below Keypad, Fn and Mod in the layer order, so those layers work the same on both computers; see [AGENTS.md](AGENTS.md).
 - Update this file when a change alters how a key or layer behaves. `README.md` stays as upstream's, so syncing the fork never conflicts on it.
+
+## Flashing from a Mac
+
+After you copy a `.uf2` to a half in bootloader mode, Finder may say that "some data … can't be read or written (Error code -36)". That's harmless. The half's drive isn't a real disk: it writes the firmware to flash as the file arrives and restarts the half as soon as it has all of it, while Finder is still finishing the copy.
+
+- If the drive went away and the half restarted, the flash is complete. It only failed if the drive is still there after the error; then copy the file again.
+- To check what the left half runs, press Mod+V in an empty text field. It types the version and then Enter: build date, branch, commit and `clique`, for example `20261130-v3.0-0671487-clique`. The date and commit match the file name. A build without Clique ends in `.` instead of `clique`.
+- To avoid the dialog, copy from Terminal while the half is in bootloader mode. `ls /Volumes` shows the drive's name:
+
+  ```sh
+  cp -X firmware/<file>.uf2 /Volumes/<drive>/
+  ```
+
+  If `cp` prints an input/output error, or macOS says the disk wasn't ejected properly, it's the same harmless error.
+- `-X` leaves out macOS's extra file information, such as the quarantine flag on a file downloaded in a browser (CI's `firmware-clique` artifact, for example). Without it, `cp` writes that information to the drive as a second, hidden file.
