@@ -206,7 +206,7 @@ Edits saved from Clique or ZMK Studio are stored on the keyboard and applied ove
 
 - If files the build uses changed after that build, for example after a keymap edit or a `git pull`, it lists them and asks before flashing. For the right half, only its Kconfig, the board files and `west.yml` count.
 - It tells you how to put the half in bootloader mode and waits for its drive.
-- It checks which half is in bootloader mode. The first time you flash each half, you type `left` or `right` to confirm, and it saves that half's USB serial number in `~/.config/adv360-flash/halves`. After that, it won't put one half's firmware on the other half.
+- It checks which half is in bootloader mode by its USB serial number, so it won't put one half's firmware on the other half. It reads the left half's serial while that half works normally on USB, and saves it in `~/.config/adv360-flash/halves`. The first time, have the left half connected by USB and working when you start the script, even to flash the right half. The right half's drive is the one that isn't the left half's, and the script saves its serial too. You never type anything while a half is in bootloader mode.
 - It copies the file and checks that the drive went away, which means the half restarted with the new firmware. For the left half, it then shows what Mod+V should type.
 
 You can also copy the file to the drive in Finder, but Finder may then say that "some data … can't be read or written (Error code -36)". That's harmless. The half's drive isn't a real disk: it writes the firmware to flash as the file arrives and restarts the half as soon as it has all of it, while Finder is still finishing the copy.
