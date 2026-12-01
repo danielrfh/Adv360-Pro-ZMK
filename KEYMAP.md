@@ -5,7 +5,7 @@ What this fork's keymap does. One layout serves a Mac on Bluetooth profile 1 and
 <details>
 <summary>Diagram of every layer</summary>
 
-![Every layer of the keymap, from Base to Fn Win, and the Caps Lock combo](keymap-drawer/adv360.svg)
+![Every layer of the keymap, from Base to Fn Win, and the Caps Lock and Caps Word combos](keymap-drawer/adv360.svg)
 
 </details>
 
@@ -69,6 +69,7 @@ macOS keeps these Hyper combinations for its own diagnostics:
 - While you type they stay letters: if you pressed another key less than 150 ms earlier (250 ms for A, S, L and ;), the key types its letter.
 - Ctrl and Opt (A, S, L, ;) take 500 ms to count as held on their own; Cmd and Shift take 200 ms. If you hold A, S, L or ; and let go without pressing another key, it types its letter.
 - Ctrl and Opt from A, S, L and ; only reach the computer once you press another key, so they don't work with the mouse. For Ctrl+click or Opt+drag, hold Home or PgUp (Ctrl) or an Opt thumb key. Cmd and Shift from D, F, J and K do work with the mouse once held for 200 ms.
+- Pressed together, F and J turn on [Caps Word](#caps-word-mac).
 
 ## Shift selection (Mac)
 
@@ -87,11 +88,22 @@ A single tap does nothing. Tap quickly: the taps need to be about 200 ms apart o
 Hold one Shift and press the other within 200 ms to turn Caps Lock on or off, as kanata does on the PC. Either Shift can go first, and the Caps Lock LED on the left half shows the result.
 
 - Nothing may happen in between: pressing or letting go of another key cancels it. Rolling from one Shift into the other while typing capitals stays Shift.
-- Only the two Shift keys count, not F and J held as Shift.
+- Only the two Shift keys count, not F and J held as Shift. F and J together are [Caps Word](#caps-word-mac).
 - The keyboard holds the first Shift back while it waits for the other, so it waits only as long as a Shift takes to count as held. After 200 ms, the other Shift is just Shift.
 - Once Caps Lock changes, neither key is Shift until you let go of it.
 - The keyboard holds Caps Lock down for 150 ms, because macOS ignores a shorter press when it turns Caps Lock on.
 - It works on Base and Mods off, not on Keypad, Fn or the Vim layer. The Caps Lock key (62) works as before.
+
+## Caps Word (Mac)
+
+Press F and J together to type the next word in capitals, such as MAX_SIZE. C on the [Vim layer](#vim-layer-mac) turns on the same Caps Word.
+
+- Press them within 40 ms of each other, after a pause: as with the [home-row mods](#home-row-mods-mac), if you pressed another key less than 150 ms earlier, F and J type their letters. Either key can go first, but pressing or letting go of a key in between cancels it.
+- Letters come out as capitals and digits as digits. _, Backspace and Delete keep it on, and any other key ends it, such as Space, Enter, - or punctuation. Shift, the other modifiers and pauses don't end it. To end it early, press F and J together again.
+- For _, hold the left Shift and press -. With the right Shift, the _ ends Caps Word.
+- The Caps Lock LED stays off: Caps Word sends Shift with each letter instead of turning on Caps Lock.
+- F and J are also the home-row Shifts. If you hold J for a capital F and press F less than 40 ms later, Caps Word turns on instead, so hold J a moment longer first, or use a Shift key. The same goes for F and a capital J.
+- It works on Base and Mods off, not on Keypad, Fn or the Vim layer, where F and J are Shift and ↓. Win doesn't have it: on the PC, kanata's Caps Word is on its Vim layer's C.
 
 ## Shift+Backspace (Mac)
 
@@ -113,7 +125,7 @@ Hold Backspace or Space.
 | 0, 4 | start, end of line | S, F | Opt, Shift: hold with H J K L to move by word or select |
 | Y, P | copy, paste | D | cut |
 | U, R | undo, redo | X | delete forward |
-| / | find | C | Caps Word |
+| / | find | C | [Caps Word](#caps-word-mac) |
 | Tab | Cmd+Tab | Backspace (while holding Space) | delete previous word |
 | Esc | Esc | Enter | Enter |
 | Q, held | quit app (Cmd+Q) | M, held | [Mods off](#mods-off) on or off |
