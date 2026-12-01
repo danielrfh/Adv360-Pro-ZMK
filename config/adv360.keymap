@@ -353,19 +353,33 @@
         };
     };
 
-    // Both Shifts = Caps Lock on the Mac, as kanata does on the PC: hold one Shift and press
-    // the other within 200 ms, with no other key pressed or let go in between. The combo holds
-    // the first Shift back until then, so the timeout matches shift_sel_*'s 200 ms and a lone
-    // Shift still reaches the Mac at 200 ms. Base and ModsOff only: kanata does it on Win, and
-    // the PC uses Keypad too.
     combos {
         compatible = "zmk,combos";
 
+        // Both Shifts = Caps Lock on the Mac, as kanata does on the PC: hold one Shift and
+        // press the other within 200 ms, with no other key pressed or let go in between. The
+        // combo holds the first Shift back until then, so the timeout matches shift_sel_*'s
+        // 200 ms and a lone Shift still reaches the Mac at 200 ms. Base and ModsOff only:
+        // kanata does it on Win, and the PC uses Keypad too.
         both_shifts {
             key-positions = <46 59>;
             timeout-ms = <200>;
             layers = <0 2>;
             bindings = <&Caps_Lock>;
+        };
+
+        // F + J = Caps Word, the same one as the Vim layer's C. F and J are also the home-row
+        // Shifts, so the window is short: J held for a capital F, with F pressed within 40 ms,
+        // turns on Caps Word instead. require-prior-idle-ms matches hm_l / hm_r's 150: the
+        // combo is armed only after a pause, when F and J would wait as hold-taps anyway, so
+        // on Base it never delays a letter. Base and ModsOff only: kanata does the home-row
+        // mods on Win, and on Vim F + J is Shift+Down.
+        f_and_j {
+            key-positions = <32 41>;
+            timeout-ms = <40>;
+            require-prior-idle-ms = <150>;
+            layers = <0 2>;
+            bindings = <&caps_word>;
         };
     };
 

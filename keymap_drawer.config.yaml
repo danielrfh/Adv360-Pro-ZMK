@@ -228,8 +228,9 @@ parse_config:
     "&caps_word": "Caps\nWord"
 
   zmk_combos:
-    # Its keys are on opposite halves, so it gets a diagram of its own
+    # Their keys are on opposite halves, so each gets a diagram of its own
     both_shifts: {draw_separate: true}
+    f_and_j: {draw_separate: true}
 
 draw_config:
   # Light or dark, following the viewer's setting
