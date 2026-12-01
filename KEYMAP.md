@@ -2,6 +2,15 @@
 
 What this fork's keymap does. One layout serves a Mac on Bluetooth profile 1 and a Windows PC on profile 2. For building, flashing and the full layer-colour table, see the [upstream README](README.md). The bindings are in [config/adv360.keymap](config/adv360.keymap). Numbers in brackets are key positions from [assets/key-positions.md](assets/key-positions.md).
 
+<details>
+<summary>Diagram of every layer</summary>
+
+![Every layer of the keymap, from Base to Fn Win, and the Caps Lock combo](keymap-drawer/adv360.svg)
+
+</details>
+
+CI draws the diagram from the keymap with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) whenever the keymap changes. In each key, the middle legend is the tap, the bottom one the hold and the top one what the key types with Shift. "toggle" under a layer's name means a tap turns that layer on or off. ▽ passes the key through to the layer below, and the highlighted key is the one you hold to reach the layer. Edits saved from Clique or ZMK Studio aren't in it.
+
 ## Mac and Windows
 
 | Keys | Bluetooth profile | Layer |
@@ -199,6 +208,7 @@ Edits saved from Clique or ZMK Studio are stored on the keyboard and applied ove
 - Keymap changes only need the left half: run `make left`, then flash it with `bin/flash.sh left` (see [Flashing from a Mac](#flashing-from-a-mac)).
 - Put Windows-only differences on the Win layer, and Windows versions of Fn's system keys on Fn Win. Keep Win and Mods off below Keypad, Fn and Mod in the layer order, so those layers work the same on both computers; see [AGENTS.md](AGENTS.md).
 - Update this file when a change alters how a key or layer behaves. `README.md` stays as upstream's, so syncing the fork never conflicts on it.
+- CI redraws the [diagram](keymap-drawer/adv360.svg) and commits it after each keymap change, so pull before your next push. A new macro or Fn shortcut needs a legend in `keymap_drawer.config.yaml`. To check the diagram before pushing, run `open "$(bin/draw.sh)"`.
 
 ## Flashing from a Mac
 

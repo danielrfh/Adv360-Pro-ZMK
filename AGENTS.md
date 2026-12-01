@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal fork (`danielrfh`) of `KinesisCorporation/Adv360-Pro-ZMK`: a ZMK user config for the Kinesis Advantage 360 Pro split keyboard. There is no app code and there are no tests or linters. The only way to verify a change is a successful firmware build.
+Personal fork (`danielrfh`) of `KinesisCorporation/Adv360-Pro-ZMK`: a ZMK user config for the Kinesis Advantage 360 Pro split keyboard. There is no app code and there are no tests or linters. The only way to verify a change is a successful firmware build. `bin/draw.sh` adds one check that the build lacks: it fails unless every layer has 76 bindings (see "Keymap diagram" below).
 
 ## Where things live
 - `config/adv360.keymap` is the only keymap. `adv360_left.keymap` and `adv360_right.keymap` just `#include` it.
@@ -12,9 +12,11 @@ Personal fork (`danielrfh`) of `KinesisCorporation/Adv360-Pro-ZMK`: a ZMK user c
 - ZMK itself is not in this repo. `config/west.yml` pins `ReFil/zmk` @ `adv360-z3.5-2`, the Kinesis fork on Zephyr 3.5. zmk.dev documents newer ZMK, and the README says its RGB underglow, backlight and power-management pages don't apply here. Before using a behavior or keycode, check it exists in the fork (`app/dts/behaviors/`, `app/include/dt-bindings/zmk/`). A snapshot is under "Behaviors in the pinned fork" below.
 - The board definition uses Zephyr's legacy `boards/arm/` format. Don't migrate it to HWMv2 / `board.yml`.
 - `KEYMAP.md` is the guide to the layout for people: layers, thumb keys, special keys and LED colours. Update it when a change alters how a key or layer behaves. `README.md` is upstream's; leave it unchanged so "Sync fork" never conflicts on it.
+- `keymap-drawer/adv360.svg` is the diagram of every layer that `KEYMAP.md` shows, and `keymap-drawer/adv360.yaml` holds the legends it was drawn from. CI writes both, so never edit or commit them by hand. `keymap_drawer.config.yaml` sets the legends and `bin/draw.sh` draws them (see "Keymap diagram" below).
 
 ## Keymap gotchas
-- Every layer needs exactly 76 bindings in key-position order. See `assets/key-positions.md`; thumb keys sit mid-row in rows 3–5 of each block. A wrong count can still build, but it shifts keys.
+- Every layer needs exactly 76 bindings in key-position order. See `assets/key-positions.md`; thumb keys sit mid-row in rows 3–5 of each block. A wrong count can still build, but it shifts keys. `bin/draw.sh`, and so CI's diagram job, fails on it.
+- A new macro, `&once` shortcut or other binding that keymap-drawer can't read needs a legend in `keymap_drawer.config.yaml`. Otherwise the diagram shows the binding itself and `bin/draw.sh` warns. See "Keymap diagram" below.
 - Layers are referenced by index: `&tog 1` (Win), `&mods_toggle 2 0` (ModsOff), `&tog 3` (keypad), `&mo 4` (fn), `&mo 5` (mod), and `&vim_bspc 6 …` / `&vim_space 6 …` (Vim) in the keymap (`&vim_bspc 6 …` sits inside the `bspc_shift` and `bspc_del` mod-morphs), `if-layers = <1 4>` and `then-layer = <7>` (FnWin) in its `conditional_layers` node, `layers = <0 2>` (Base, ModsOff) in the `both_shifts` combo, plus `&to 0` and `&to 1` in the `Mac_BT` / `Win_BT` macros in `config/macros.dtsi`. The highest active layer's index also sets the indicator LED color (see the README table and `KEYMAP.md`). Inserting or reordering layers means updating all of those references.
 - `Win` (index 1) is a mostly-`&trans` overlay on `Mac` (index 0), toggled with `&tog 1`. Put Windows-only differences there.
 - Mac-only features live on `Mac`: home-row mods at 29–32 and 41–44, Shift-select taps at 46 and 59, hold ⌫/␣ (65, 70) for `Vim` (index 6), where holding m toggles `ModsOff` (index 2), Shift+⌫ as ⌦ (65, `bspc_del`), and the Hyper/Meh holds on Del, End, PgDn and Enter (66–69). kanata does these on Windows, so `Win` has a plain key at each of those positions. Keypad's ⌫ stays plain too, because the PC also uses keypad. Shift+⌫'s mod-morph leaves Shift out of the report, and kanata could take that for a Shift tap, which selects a word.
@@ -76,8 +78,24 @@ Snapshot of `ReFil/zmk` `adv360-z3.5-2` @ `d93499b` (2026-08-27), from the fork'
   - the Legacy job in `.github/workflows/build.yml` (no Studio)
   - the Clique job in the same workflow (Studio on the left half)
 
+## Keymap diagram
+- `bin/draw.sh [folder]` draws every layer of `config/adv360.keymap` into `adv360.svg`, with the legends it drew from in `adv360.yaml`. It uses keymap-drawer (`caksoylar/keymap-drawer`), pinned by `version` in the script. It's this fork's own file. Without a folder it writes to `$TMPDIR/adv360-keymap-drawer`, never to `keymap-drawer/`, and prints the SVG's path, so `open "$(bin/draw.sh)"` previews a change.
+- Its first run installs keymap-drawer in `~/.cache/adv360-keymap-drawer/<version>`. That needs Python 3.12–3.14, so the script skips Homebrew's 3.15: tree-sitter 0.25, which keymap-drawer needs, has no 3.15 build. A new keymap-drawer version can draw keys differently, so after changing `version`, look at the drawing before pushing.
+- It draws with the physical layout in `config/boards/arm/adv360/adv360-layouts.dtsi`, the one ZMK Studio uses, not with `config/info.json`.
+- It fails unless every layer has exactly 76 bindings (keymap-drawer compares the layers with each other and with the layout), and it leaves the old drawing in place. It warns about each key whose legend is still a binding, such as `&once LG(J)`; in CI that's a warning on the run.
+- keymap-drawer reads `&kp` (shortcuts shown as ⌘ ⌥ ⌃ ⇧), hold-taps, mod-morphs, layer keys, the conditional layer and the combo by itself. Macros, tap-dances, `&once …` and behaviors like `&bootloader` need an entry in `raw_binding_map` in `keymap_drawer.config.yaml`. The key is either the whole binding (`&once LG(X)`) or the behavior alone (`&Mac_BT`), so renaming a node or changing a shortcut means changing its key there. The combo's separate diagram is keyed by the combo's node name, `both_shifts`, in `zmk_combos`.
+- The config's `zmk_keycode_map` replaces keymap-drawer's built-in map, so it starts with a copy of it (`keymap dump-config`).
+- A tap legend breaks into lines at every space, so use a double space to keep one (`BT  3`).
+- A hold legend that equals a layer name becomes a link to that layer, which is why the Win layer's Home and PgUp hold "Win key".
+- Lines in a tap legend longer than 6 characters are shrunk and rewrapped at any hyphen inside them, so break long words after 6 characters at most (`Acces-\nsibility`).
+- `&bspc_del` has its legend in `raw_binding_map`, so keymap-drawer doesn't see the Vim hold inside it. As a result the Vim layer marks only Space as its held key.
+
 ## CI & git
 - CI runs on every push and PR (about 3 min) and uploads `firmware-clique` and `firmware-no-clique` artifacts. Status without auth: `https://api.github.com/repos/danielrfh/Adv360-Pro-ZMK/actions/runs?per_page=5`.
+- `.github/workflows/keymap-drawer.yml` is this fork's own; it's a separate file so `build.yml` stays upstream's.
+  - It runs `bin/draw.sh` (about 15 s) on pushes and PRs that change the keymap, `macros.dtsi`, `adv360-layouts.dtsi`, `keymap_drawer.config.yaml`, `bin/draw.sh` or the workflow itself, and uploads a `keymap-diagram` artifact.
+  - On V3.0, when the drawing changed, it commits `keymap-drawer/` as `github-actions[bot]` (`docs: redraw the keymap diagram for <sha>`). It draws V3.0's newest commit and tries again if V3.0 moves before its push.
+  - Pushes made with `GITHUB_TOKEN` start no workflows, so that commit has no CI runs. Check the runs of your own commit instead.
 - `V3.0` is the default and only branch. Upstream (`KinesisCorporation/Adv360-Pro-ZMK` @ `V3.0`) is merged in with GitHub's "Sync fork" button; there is no local `upstream` remote.
-- Put each change in its own commit, for example keymap and docs apart, so any one of them can be reverted on its own. Push to `origin/V3.0` right after committing. If the push is rejected because `keymap-editor[bot]` pushed in the meantime, run `git pull --rebase` (this clone has `pull.rebase=false`, so a plain `git pull` would merge) and push again.
+- Put each change in its own commit, for example keymap and docs apart, so any one of them can be reverted on its own. Push to `origin/V3.0` right after committing. If the push is rejected because `keymap-editor[bot]` pushed in the meantime, or because the diagram commit landed (expect one shortly after each keymap push), run `git pull --rebase` (this clone has `pull.rebase=false`, so a plain `git pull` would merge) and push again.
 - `CHANGELOG.md` entries and `.github/pull_request_template.md` are for PRs to upstream Kinesis. Personal keymap commits don't add changelog entries.
