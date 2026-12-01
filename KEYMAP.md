@@ -22,7 +22,7 @@ CI draws the diagram from the keymap with [keymap-drawer](https://github.com/cak
 - Mod+1 and Mod+2 also turn off Keypad and Mods off.
 - The key right of T (20) turns Win on or off without changing the Bluetooth profile, for example over USB.
 - Layers aren't saved, so the keyboard always starts on Base. The profile is saved about 30 s after a switch, so if the keyboard starts on profile 2, press Mod+2 again. Selecting the profile that's already active doesn't disconnect it.
-- Win sits on top of Base and only replaces the keys that differ on Windows. On the PC, kanata provides the home-row mods, Shift selection, [Caps Lock from both Shifts](#caps-lock-mac), Shift+Backspace as Delete, Vim layer and Meh holds, so Win has a plain key in each of those places. Windows gets no Hyper, because Ctrl+Shift+Alt+Win is its Office key.
+- Win sits on top of Base and only replaces the keys that differ on Windows. On the PC, kanata provides the home-row mods, Shift selection, [Caps Lock from both Shifts](#caps-lock-mac), [Caps Word from F and J](#caps-word-mac), Shift+Backspace as Delete, Vim layer and Meh holds, so Win has a plain key in each of those places. Windows gets no Hyper, because Ctrl+Shift+Alt+Win is its Office key.
 
 ## Thumb keys
 
@@ -103,7 +103,8 @@ Press F and J together to type the next word in capitals, such as MAX_SIZE. C on
 - For _, hold the left Shift and press -. With the right Shift, the _ ends Caps Word.
 - The Caps Lock LED stays off: Caps Word sends Shift with each letter instead of turning on Caps Lock.
 - F and J are also the home-row Shifts. If you hold J for a capital F and press F less than 40 ms later, Caps Word turns on instead, so hold J a moment longer first, or use a Shift key. The same goes for F and a capital J.
-- It works on Base and Mods off, not on Keypad, Fn or the Vim layer, where F and J are Shift and ↓. Win doesn't have it: on the PC, kanata's Caps Word is on its Vim layer's C.
+- It works on Base and Mods off, not on Keypad, Fn or the Vim layer, where F and J are Shift and ↓.
+- Win sends F and J to the PC as plain keys, and kanata turns them into the same chord there: less than 40 ms apart, after a 150 ms pause, and only while its home-row mods are on. kanata's Caps Word works a little differently: - types _, and Shift or 2 s without a key ends it. Its Vim layer's C turns it on too.
 
 ## Shift+Backspace (Mac)
 
