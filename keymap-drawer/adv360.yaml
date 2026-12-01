@@ -1,0 +1,671 @@
+layout: {zmk_keyboard: adv360}
+layers:
+  Base:
+  - '='
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - {t: Kp, h: toggle}
+  - Mod
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - Tab
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - {t: Win, h: toggle}
+  - ''
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - \
+  - Esc
+  - {t: A, h: Ctrl}
+  - {t: S, h: Opt}
+  - {t: D, h: Cmd}
+  - {t: F, h: Shift}
+  - G
+  - ''
+  - Cmd
+  - Opt
+  - Opt
+  - Cmd
+  - ''
+  - H
+  - {t: J, h: Shift}
+  - {t: K, h: Cmd}
+  - {t: L, h: Opt}
+  - {t: ;, h: Ctrl}
+  - ''''
+  - {t: 'Select
+
+      ←', h: Shift}
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - {t: Home, h: Ctrl}
+  - {t: PgUp, h: Ctrl}
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - {t: 'Select
+
+      →', h: Shift}
+  - Fn
+  - '`'
+  - Caps
+  - ←
+  - →
+  - {t: Bksp, h: Vim, s: Del}
+  - {t: Del, h: Meh}
+  - {t: End, h: Hyper}
+  - {t: PgDn, h: Hyper}
+  - {t: Enter, h: Meh}
+  - {t: Space, h: Vim}
+  - ↑
+  - ↓
+  - '['
+  - ']'
+  - Fn
+  Win:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - A
+  - S
+  - D
+  - F
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctrl
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctrl
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - J
+  - K
+  - L
+  - ;
+  - {t: ▽, type: trans}
+  - Shift
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: Home, h: Win key}
+  - {t: PgUp, h: Win key}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Shift
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Bksp
+  - Del
+  - End
+  - PgDn
+  - Enter
+  - Space
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  Mods off:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - A
+  - S
+  - D
+  - F
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - J
+  - K
+  - L
+  - ;
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  Kp:
+  - '='
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - {t: ▽, type: trans}
+  - Mod
+  - '6'
+  - Num
+  - '='
+  - /
+  - '*'
+  - '-'
+  - Tab
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - ''
+  - ''
+  - Y
+  - '7'
+  - '8'
+  - '9'
+  - '-'
+  - \
+  - Esc
+  - A
+  - S
+  - D
+  - F
+  - G
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - H
+  - '4'
+  - '5'
+  - '6'
+  - +
+  - ''''
+  - Shift
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - Home
+  - PgUp
+  - N
+  - '1'
+  - '2'
+  - '3'
+  - Enter
+  - Shift
+  - Fn
+  - '`'
+  - Caps
+  - ←
+  - →
+  - Bksp
+  - Del
+  - End
+  - PgDn
+  - Enter
+  - '0'
+  - ↑
+  - ↓
+  - .
+  - ']'
+  - Fn
+  Fn:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - {t: Kp, h: toggle}
+  - Mod
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - F12
+  - ''
+  - {h: Lock}
+  - ''
+  - ''
+  - 'Shot
+
+    toolbar'
+  - 'Force
+
+    Quit'
+  - ''
+  - ''
+  - ''
+  - 'Acces-
+
+    sibility'
+  - ''
+  - Sound
+  - Displays
+  - ''
+  - {t: ▽, type: trans}
+  - ''
+  - 'Shot
+
+    area'
+  - ''
+  - 'Shot
+
+    screen'
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - Prev
+  - Vol−
+  - Vol+
+  - Next
+  - Mute
+  - 'Teams
+
+    mute'
+  - {t: ▽, type: trans}
+  - Power
+  - ''
+  - ''
+  - 'Clip-
+
+    board'
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - {h: Mods off}
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {type: held}
+  - ''
+  - ''
+  - ''
+  - ''
+  - 'Play/
+
+    pause'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - 'Play/
+
+    pause'
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  Mod:
+  - USB/BT
+  - 'BT  1
+
+    Mac'
+  - 'BT  2
+
+    Win'
+  - BT  3
+  - BT  4
+  - BT  5
+  - ''
+  - {type: held}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Boot
+  - Boot
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - 'Studio
+
+    unlock'
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {h: Clear BT}
+  - ''
+  - Battery
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Version
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Light
+  - LEDs
+  - Light+
+  - Light−
+  - ''
+  - ''
+  - ''
+  Vim:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ⌘→
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ⌘←
+  - ''
+  - ⌘Tab
+  - {h: Quit}
+  - ⌥→
+  - ''
+  - ⌘⇧Z
+  - ''
+  - ''
+  - ''
+  - ⌘C
+  - ⌘Z
+  - ''
+  - ''
+  - ⌘V
+  - ''
+  - Esc
+  - ''
+  - Opt
+  - ⌘X
+  - Shift
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ←
+  - ↓
+  - ↑
+  - →
+  - ''
+  - ''
+  - Shift
+  - ''
+  - Del
+  - 'Caps
+
+    Word'
+  - ''
+  - ⌥←
+  - ''
+  - ''
+  - ''
+  - {h: Mods off}
+  - ''
+  - ''
+  - ⌘F
+  - Shift
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ⌥Bksp
+  - ''
+  - ''
+  - ''
+  - Enter
+  - {type: held}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  Fn Win:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {h: Lock}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Record
+  - 'Task
+
+    Manager'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - 'Acces-
+
+    sibility'
+  - Settings
+  - 'Sound
+
+    output'
+  - Project
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - 'Quick
+
+    Settings'
+  - Snip
+  - {t: ▽, type: trans}
+  - 'Shot
+
+    screen'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - 'Mic
+
+    mute'
+  - {t: ▽, type: trans}
+  - {h: Sleep}
+  - 'Win+X
+
+    menu'
+  - Cast
+  - 'Clip-
+
+    board'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - 'Noti-
+
+    fications'
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+combos:
+- p: [46, 59]
+  k: Caps
+  l: [Base, Mods off]
+  draw_separate: true
