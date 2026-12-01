@@ -1,0 +1,240 @@
+# Legends for the keymap diagram that bin/draw.sh draws with keymap-drawer. Options:
+# https://github.com/caksoylar/keymap-drawer/blob/main/CONFIGURATION.md
+#
+# In a key, keymap-drawer puts the tap in the middle ("t"), the hold at the bottom ("h")
+# and what the key types with Shift at the top ("s"). It breaks a tap legend into lines at
+# each space or \n; a double space stays a space ("BT  3").
+
+parse_config:
+  # Shortcuts: LG(LS(Z)) shows as ⌘⇧Z
+  modifier_fn_map:
+    left_ctrl: "⌃"
+    right_ctrl: "⌃"
+    left_shift: "⇧"
+    right_shift: "⇧"
+    left_alt: "⌥"
+    right_alt: "⌥"
+    left_gui: "⌘"
+    right_gui: "⌘"
+    keycode_combiner: "{mods}{key}"
+    mod_combiner: "{mod_1}{mod_2}"
+
+  zmk_keycode_map:
+    # This map replaces keymap-drawer's own, so it starts with a copy of that one
+    # (`keymap dump-config`).
+    EXCLAMATION: '!'
+    EXCL: '!'
+    AT_SIGN: '@'
+    AT: '@'
+    HASH: '#'
+    POUND: '#'
+    DOLLAR: $
+    DLLR: $
+    PERCENT: '%'
+    PRCNT: '%'
+    CARET: ^
+    AMPERSAND: '&'
+    AMPS: '&'
+    ASTERISK: '*'
+    ASTRK: '*'
+    STAR: '*'
+    LEFT_PARENTHESIS: (
+    LPAR: (
+    RIGHT_PARENTHESIS: )
+    RPAR: )
+    EQUAL: '='
+    PLUS: +
+    MINUS: '-'
+    UNDERSCORE: _
+    UNDER: _
+    SLASH: /
+    FSLH: /
+    QUESTION: '?'
+    QMARK: '?'
+    BACKSLASH: \
+    BSLH: \
+    PIPE: '|'
+    NON_US_BACKSLASH: \
+    PIPE2: '|'
+    NON_US_BSLH: '|'
+    SEMICOLON: ;
+    SEMI: ;
+    COLON: ':'
+    SINGLE_QUOTE: ''''
+    SQT: ''''
+    APOSTROPHE: ''''
+    APOS: ''''
+    DOUBLE_QUOTES: '"'
+    DQT: '"'
+    COMMA: ','
+    LESS_THAN: <
+    LT: <
+    PERIOD: .
+    DOT: .
+    GREATER_THAN: '>'
+    GT: '>'
+    LEFT_BRACKET: '['
+    LBKT: '['
+    LEFT_BRACE: '{'
+    LBRC: '{'
+    RIGHT_BRACKET: ']'
+    RBKT: ']'
+    RIGHT_BRACE: '}'
+    RBRC: '}'
+    GRAVE: '`'
+    TILDE: '~'
+    NON_US_HASH: '#'
+    NUHS: '#'
+    TILDE2: '~'
+
+    # Keys
+    BSPC: Bksp
+    BACKSPACE: Bksp
+    DEL: Del
+    DELETE: Del
+    RET: Enter
+    ENTER: Enter
+    RETURN: Enter
+    SPACE: Space
+    SPC: Space
+    TAB: Tab
+    ESC: Esc
+    ESCAPE: Esc
+    CAPS: Caps
+    CAPSLOCK: Caps
+    LEFT: "←"
+    LEFT_ARROW: "←"
+    RIGHT: "→"
+    RIGHT_ARROW: "→"
+    UP: "↑"
+    UP_ARROW: "↑"
+    DOWN: "↓"
+    DOWN_ARROW: "↓"
+    HOME: Home
+    END: End
+    PG_UP: PgUp
+    PAGE_UP: PgUp
+    PG_DN: PgDn
+    PAGE_DOWN: PgDn
+
+    # Modifiers, by their Mac names. The Win key's holds on Win are in raw_binding_map.
+    LCTRL: Ctrl
+    RCTRL: Ctrl
+    LALT: Opt
+    RALT: Opt
+    LGUI: Cmd
+    RGUI: Cmd
+    LSHFT: Shift
+    RSHFT: Shift
+    # The holds of Del, End, PgDn and Enter on Base
+    LA(LC(LEFT_SHIFT)): Meh
+    RA(RC(RIGHT_SHIFT)): Meh
+    LA(LC(LG(LEFT_SHIFT))): Hyper
+    RA(RC(RG(RIGHT_SHIFT))): Hyper
+
+    # Keypad
+    KP_NUM: Num
+    KP_EQUAL: '='
+    KP_DIVIDE: /
+    KP_MULTIPLY: '*'
+    KP_MINUS: '-'
+    KP_PLUS: +
+    KP_ENTER: Enter
+    KP_DOT: .
+    KP_N0: '0'
+    KP_N1: '1'
+    KP_N2: '2'
+    KP_N3: '3'
+    KP_N4: '4'
+    KP_N5: '5'
+    KP_N6: '6'
+    KP_N7: '7'
+    KP_N8: '8'
+    KP_N9: '9'
+
+    # Media
+    C_VOL_UP: Vol+
+    C_VOL_DN: Vol−
+    C_POWER: Power
+
+  # Legends for whole bindings, or for a behavior's label (&Mac_BT) to cover every use of
+  # it. A binding that a hold-tap holds, such as &once LC(LG(Q)) in &hold_once, gets its
+  # legend as the hold.
+  raw_binding_map:
+    # Base. On its own, keymap-drawer would show the binding Bksp has with Ctrl or Cmd as
+    # its Shift legend.
+    "&bspc_del": {t: Bksp, h: Vim, s: Del}
+    "&shift_sel_l LSHFT 0": {t: "Select\n←", h: Shift}
+    "&shift_sel_r RSHFT 0": {t: "Select\n→", h: Shift}
+    "&Caps_Lock": Caps
+
+    # Win. A hold of just "Win" would show as a link to the Win layer.
+    "&mt LGUI HOME": {t: Home, h: Win key}
+    "&mt RGUI PAGE_UP": {t: PgUp, h: Win key}
+
+    # Fn, with the names from KEYMAP.md
+    "&once LC(LG(Q))": Lock
+    "&once LS(LG(N5))": "Shot\ntoolbar"
+    "&once LA(LG(ESC))": "Force\nQuit"
+    "&once LA(LG(F5))": "Acces-\nsibility"
+    "&once LA(C_VOL_UP)": Sound
+    "&once LA(C_BRI_INC)": Displays
+    "&once LC(LS(LG(N4)))": "Shot\narea"
+    "&once LS(LG(N3))": "Shot\nscreen"
+    "&Mac_Clipboard": "Clip-\nboard"
+    "&once LG(LS(M))": "Teams\nmute"
+    "&once C_PREV": Prev
+    "&once C_NEXT": Next
+    "&once C_MUTE": Mute
+    "&once C_PP": "Play/\npause"
+
+    # Fn Win
+    "&once LG(L)": Lock
+    "&once LG(LS(R))": Record
+    "&once LC(LS(ESC))": "Task\nManager"
+    "&once LG(U)": "Acces-\nsibility"
+    "&once LG(I)": Settings
+    "&once LG(LC(V))": "Sound\noutput"
+    "&once LG(P)": Project
+    "&once LG(A)": "Quick\nSettings"
+    "&once LG(LS(S))": Snip
+    "&once LG(PSCRN)": "Shot\nscreen"
+    "&once LG(LA(K))": "Mic\nmute"
+    "&Win_Sleep": Sleep
+    "&once LG(X)": "Win+X\nmenu"
+    "&once LG(K)": Cast
+    "&once LG(V)": "Clip-\nboard"
+    "&once LG(N)": "Noti-\nfications"
+
+    # Mod
+    "&out OUT_TOG": USB/BT
+    "&Mac_BT": "BT  1\nMac"
+    "&Win_BT": "BT  2\nWin"
+    "&bt BT_SEL 2": "BT  3"
+    "&bt BT_SEL 3": "BT  4"
+    "&bt BT_SEL 4": "BT  5"
+    "&bootloader": Boot
+    "&studio_unlock": "Studio\nunlock"
+    "&BT_Clear": Clear BT
+    "&stp STP_BAT": Battery
+    "&macro_ver": Version
+    "&bl BL_TOG": Light
+    "&bl BL_INC": Light+
+    "&bl BL_DEC": Light−
+    "&rgb_ug RGB_TOG": LEDs
+
+    # Vim
+    "&Mac_Close_Program": Quit
+    "&caps_word": "Caps\nWord"
+
+  zmk_combos:
+    # Its keys are on opposite halves, so it gets a diagram of its own
+    both_shifts: {draw_separate: true}
+
+draw_config:
+  # Light or dark, following the viewer's setting
+  dark_mode: auto
+  # Shrink tap legends with lines over 6 characters, which don't fit a key at full size.
+  # keymap-drawer also rewraps such a line at a hyphen or other symbol inside it, so
+  # "Acces-" ends after 6.
+  shrink_wide_legends: 6
