@@ -1,0 +1,78 @@
+# Draws every layer of the keymap with bin/draw.sh and uploads the drawing. On V3.0 it
+# also commits it to keymap-drawer/, which KEYMAP.md shows. It's a separate file so that
+# build.yml stays as upstream's.
+on:
+  push:
+    paths:
+      - config/adv360.keymap
+      - config/macros.dtsi
+      - config/boards/arm/adv360/adv360-layouts.dtsi
+      - keymap_drawer.config.yaml
+      - bin/draw.sh
+      - .github/workflows/keymap-drawer.yml
+  pull_request:
+    paths:
+      - config/adv360.keymap
+      - config/macros.dtsi
+      - config/boards/arm/adv360/adv360-layouts.dtsi
+      - keymap_drawer.config.yaml
+      - bin/draw.sh
+      - .github/workflows/keymap-drawer.yml
+  workflow_dispatch:
+
+name: Keymap diagram
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keymap-diagram-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    name: Draw
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Draw
+        run: bin/draw.sh keymap-drawer
+      - name: Archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: keymap-diagram
+          path: keymap-drawer/
+      # Commits a drawing of V3.0's newest commit. If someone pushed after this run's
+      # commit, it draws again from theirs, so their changes are neither undone nor left
+      # undrawn. Pushes with GITHUB_TOKEN start no workflows, so this commit doesn't
+      # trigger a build or another drawing.
+      - name: Commit
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/V3.0'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --quiet origin V3.0
+            if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD)" ]; then
+              git checkout --quiet --force --detach FETCH_HEAD
+              bin/draw.sh keymap-drawer > /dev/null || exit 1
+            fi
+            git add keymap-drawer
+            if git diff --cached --quiet; then
+              echo "The diagram is up to date."
+              exit 0
+            fi
+            git commit --quiet -m "docs: redraw the keymap diagram for $(git rev-parse --short HEAD)"
+            if git push --quiet origin HEAD:V3.0; then
+              exit 0
+            fi
+            echo "Push $attempt was rejected; V3.0 moved."
+          done
+          exit 1
