@@ -669,3 +669,9 @@ combos:
   k: Caps
   l: [Base, Mods off]
   draw_separate: true
+- p: [32, 41]
+  k: 'Caps
+
+    Word'
+  l: [Base, Mods off]
+  draw_separate: true
