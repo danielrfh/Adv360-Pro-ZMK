@@ -336,7 +336,7 @@
 &none        &none          &none          &none       &kp LG(RIGHT)  &none         &none                                         &none  &none      &none             &none   &none      &kp LG(LEFT)  &none
 &kp LG(TAB)  &quit_app 0 0  &kp LA(RIGHT)  &none       &kp LG(LS(Z))  &none         &none                                         &none  &kp LG(C)  &kp LG(Z)         &none   &none      &kp LG(V)     &none
 &kp ESC      &none          &kp LALT       &kp LG(X)   &kp LSHFT      &none         &none         &none  &none  &none  &none      &none  &kp LEFT   &kp DOWN          &kp UP  &kp RIGHT  &none         &none
-&kp LSHFT    &none          &kp DEL        &caps_word  &none          &kp LA(LEFT)                       &none  &none                    &none      &mods_toggle 2 0  &none   &none      &kp LG(F)     &kp RSHFT
+&kp LSHFT    &none          &kp DEL        &caps_word  &none          &kp LA(LEFT)                       &none  &none                    &none      &none             &none   &none      &kp LG(F)     &kp RSHFT
 &none        &none          &none          &none       &none                        &kp LA(BSPC)  &none  &none  &none  &kp ENTER  &none             &none             &none   &none      &none         &none
             >;
         };
