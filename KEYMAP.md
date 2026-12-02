@@ -129,11 +129,11 @@ Hold Backspace or Space.
 | / | find | C | [Caps Word](#caps-word-mac) |
 | Tab | Cmd+Tab | Backspace (while holding Space) | delete previous word |
 | Esc | Esc | Enter | Enter |
-| Q, held | quit app (Cmd+Q) | M, held | [Mods off](#mods-off) on or off |
+| Q, held | quit app (Cmd+Q) | | |
 
 ## Mods off
 
-On the Vim layer, or with [Fn](#fn-layer) held, hold M for about a third of a second to turn the home-row mods into plain letters. Do it again, or press Mod+1, to turn them back on. Everything else keeps working.
+With [Fn](#fn-layer) held, hold M for about a third of a second to turn the home-row mods into plain letters. Do it again, or press Mod+1, to turn them back on. Everything else keeps working.
 
 ## Keypad
 
